@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { partnerTiers } from "@/data/partners";
 import {
   faq,
   pillars,
@@ -9,7 +7,8 @@ import {
   trackPhases,
   workshopTrack,
 } from "@/data/programs";
-import { site } from "@/data/site";
+import { hostMailto, site } from "@/data/site";
+import { Photo } from "./Photos";
 import { Reveal } from "./Reveal";
 import { SignupForm } from "./SignupForm";
 import { SuggestForm } from "./SuggestForm";
@@ -50,7 +49,7 @@ function Points({ points }: { points: string[] }) {
   );
 }
 
-/** Track 01: Shark Tank, the incubator. */
+/** Track 01: Shark Tank, the student incubator program. */
 export function SharkTank() {
   return (
     <div id="shark-tank" className="grain relative scroll-mt-28 overflow-hidden rounded-3xl border border-line-2 bg-ink-2">
@@ -190,50 +189,108 @@ export function Updates() {
   );
 }
 
-/** Tiered partner wall. Unfilled tiles render as open slots. */
-export function PartnerWall() {
+const hostFormats = [
+  {
+    title: "Fireside chat",
+    body: "A candid conversation about how your company started and what you are building now, with time for student questions.",
+  },
+  {
+    title: "Recruiting session",
+    body: "Introduce your team and your open roles or internships to students in bioengineering and neighboring fields.",
+  },
+  {
+    title: "Small-group discussion",
+    body: "A roundtable with a handful of students on a technical or career topic of your choosing.",
+  },
+];
+
+function HostButton() {
+  if (!hostMailto) return null;
   return (
-    <div className="space-y-14">
-      {partnerTiers.map((tier) => {
-        const open = Math.max(0, tier.slots - tier.partners.length);
-        return (
-          <Reveal key={tier.name} className="grid gap-6 border-t border-line pt-10 lg:grid-cols-[1fr_3fr] lg:gap-12">
-            <div>
-              <h3 className="display text-3xl">{tier.name}</h3>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-mute">{tier.description}</p>
-            </div>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {tier.partners.map((p) => {
-                const inner = p.logo ? (
-                  <Image src={p.logo} alt={p.name} width={160} height={48} className="max-h-10 w-auto object-contain opacity-80 transition-opacity group-hover:opacity-100" />
-                ) : (
-                  <span className="text-center text-sm font-medium">{p.name}</span>
-                );
-                const cls = "group glass flex h-28 items-center justify-center rounded-2xl p-5 transition-colors hover:border-line-2";
-                return (
-                  <li key={p.name}>
-                    {p.url ? (
-                      <a href={p.url} target="_blank" rel="noreferrer" className={cls}>
-                        {inner}
-                      </a>
-                    ) : (
-                      <div className={cls}>{inner}</div>
-                    )}
-                  </li>
-                );
-              })}
-              {Array.from({ length: open }, (_, i) => (
-                <li
-                  key={`open-${i}`}
-                  className="flex h-28 items-center justify-center rounded-2xl border border-dashed border-line-2 font-mono text-[10px] uppercase tracking-[0.16em] text-faint"
-                >
-                  Open slot
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        );
-      })}
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <ButtonLink href={hostMailto} className="!px-8 !py-4 !text-base">
+        Host an event
+      </ButtonLink>
+      <a
+        href={hostMailto}
+        className="text-sm text-mute underline-offset-4 transition-colors hover:text-glow hover:underline"
+      >
+        {site.contactEmail}
+      </a>
+    </div>
+  );
+}
+
+/** For startups: the formats BIOME hosts and how to reach the board. */
+export function HostEvent() {
+  return (
+    <div id="host" className="scroll-mt-28 space-y-6">
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+        <Reveal>
+          <Photo name="meeting" sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[26rem]" />
+        </Reveal>
+        <Reveal delay={0.08} className="glass flex flex-col justify-between gap-10 rounded-3xl p-7 sm:p-10">
+          <div className="space-y-5 text-lg leading-relaxed text-bone/85">
+            <p>
+              BIOME is planning its winter quarter now, and we are inviting biotech founders and
+              teams to spend an evening with Stanford bioengineering students.
+            </p>
+            <p className="text-mute">
+              Sessions are kept small, so students get real time with you and you get to know the
+              people you might one day hire. Tell us what you have in mind and the board will work
+              out a date and format with you.
+            </p>
+          </div>
+          <HostButton />
+        </Reveal>
+      </div>
+      <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
+        {hostFormats.map((f, i) => (
+          <li key={f.title} className="bg-ink">
+            <Reveal delay={i * 0.08} className="flex h-full min-h-64 flex-col p-8">
+              <span className="font-mono text-xs text-glow">0{i + 1}</span>
+              <h3 className="display mt-auto pt-12 text-4xl">{f.title}</h3>
+              <p className="mt-4 min-h-[4.5rem] text-sm leading-relaxed text-mute">{f.body}</p>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Home page band pointing founders and teams to the For Startups page. */
+export function StartupsBand() {
+  return (
+    <div className="grain relative overflow-hidden rounded-3xl border border-line-2 bg-ink-2">
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(70% 90% at 0% 0%, rgba(95,227,255,.16), transparent 60%), radial-gradient(60% 80% at 100% 100%, rgba(61,255,168,.18), transparent 60%)",
+        }}
+      />
+      <div className="relative grid gap-10 p-7 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:p-16">
+        <div>
+          <p className="eyebrow flex items-center gap-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-glow shadow-[0_0_10px_var(--color-glow)]" />
+            For startups · Winter quarter
+          </p>
+          <h3 className="display mt-8 text-[clamp(2.5rem,5.5vw,4.5rem)]">
+            Meet Stanford bioengineering students <em>in a small room.</em>
+          </h3>
+        </div>
+        <div>
+          <p className="text-lg leading-relaxed text-bone/85">
+            We host fireside chats, recruiting sessions, and small-group discussions with biotech
+            founders and teams, and we are setting next quarter&rsquo;s schedule now.
+          </p>
+          <div className="mt-8">
+            <ButtonLink href="/startups">Host an event</ButtonLink>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

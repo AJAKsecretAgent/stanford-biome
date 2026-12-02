@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
-import { ButtonLink, Glyph } from "./ui";
+import { ButtonLink, LogoMark } from "./ui";
 
 export function Nav() {
   const pathname = usePathname();
@@ -39,7 +39,7 @@ export function Nav() {
       >
         <div className="wrap flex h-18 items-center justify-between py-4">
           <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.name} home`}>
-            <Glyph className="h-6 w-6" />
+            <LogoMark className="h-7" />
             <span className="text-[15px] font-semibold tracking-[0.22em]">{site.shortName}</span>
             <span className="eyebrow hidden pl-1 sm:inline">Stanford</span>
           </Link>
@@ -117,6 +117,7 @@ export function Nav() {
                 >
                   <Link
                     href={item.href}
+                    onClick={() => setOpen(false)}
                     className="display flex items-baseline justify-between border-b border-line py-4 text-4xl"
                   >
                     {item.label}

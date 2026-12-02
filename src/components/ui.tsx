@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+import logo from "../../public/images/biome-logo.png";
+import mark from "../../public/images/biome-mark.png";
 
 /* ---------- Icons ---------- */
 export function Arrow({ className = "" }: { className?: string }) {
@@ -9,15 +12,14 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-/** BIOME glyph: two crossing strands. */
-export function Glyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
-      <path d="M4 4c0 8 16 8 16 16" stroke="var(--color-glow)" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M20 4c0 8-16 8-16 16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M7.5 7.2h9M7.5 16.8h9" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
-  );
+/** The BIOME mark (public/images/biome-mark.png). Set the height with a class; width follows. */
+export function LogoMark({ className = "" }: { className?: string }) {
+  return <Image src={mark} alt="" aria-hidden className={`w-auto ${className}`} priority />;
+}
+
+/** The full BIOME logo with lettering (public/images/biome-logo.png). */
+export function Logo({ className = "" }: { className?: string }) {
+  return <Image src={logo} alt="Stanford BIOME" className={`w-auto ${className}`} />;
 }
 
 /* ---------- Buttons ---------- */

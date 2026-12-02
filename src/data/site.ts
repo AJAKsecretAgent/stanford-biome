@@ -5,18 +5,15 @@
 export const site = {
   name: "Stanford BIOME",
   shortName: "BIOME",
-  headline: "Stanford's Premier Biotech Incubator",
+  headline: "Student-run biotech at Stanford",
   description:
-    "BIOME is where Stanford's scientists and engineers turn research into companies. Student-led and built for translation, from bench insight to funded venture.",
+    "Stanford BIOME is a student-run organization at Stanford. We run a student biotech incubator program alongside fireside chats, panels, and recruiting events that put bioengineering students in the room with industry leaders, founders, and researchers.",
 
   /** "Join Us Today" button. Drop the application link in here. */
   joinUrl: "#",
 
-  /** "Become a partner" button on the Partners page. Falls back to contactEmail. */
-  partnerUrl: "",
-
-  /** Shown in the footer and used for mailto links. */
-  contactEmail: "",
+  /** Shown in the footer and used by the "Host an event" buttons. */
+  contactEmail: "biome_exec@lists.stanford.edu",
 
   socials: {
     linkedin: "",
@@ -34,9 +31,13 @@ export const site = {
   nav: [
     { label: "About", href: "/about" },
     { label: "Tracks", href: "/tracks" },
-    { label: "Ventures", href: "/ventures" },
     { label: "Events", href: "/events" },
     { label: "Team", href: "/team" },
-    { label: "Partners", href: "/partners" },
+    { label: "For Startups", href: "/startups" },
   ],
 } as const;
+
+/** mailto link for founders and teams who want to host an event. */
+export const hostMailto = site.contactEmail
+  ? `mailto:${site.contactEmail}?subject=${encodeURIComponent("Hosting an event with Stanford BIOME")}`
+  : "";

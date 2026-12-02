@@ -1,6 +1,6 @@
 /**
  * True in the static GitHub Pages build, which has no server: the calendar
- * shows the sample schedule and the forms cannot store submissions.
+ * reads src/data/events.ts and the forms cannot store submissions.
  */
 export const isStaticPreview = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1";
 

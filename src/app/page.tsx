@@ -1,6 +1,6 @@
 import { Calendar } from "@/components/Calendar";
 import { HeroCanvas } from "@/components/HeroCanvas";
-import { Metrics } from "@/components/Metrics";
+import { PhotoBand } from "@/components/Photos";
 import { Reveal } from "@/components/Reveal";
 import {
   Faq,
@@ -9,6 +9,7 @@ import {
   SharkTank,
   SpeakerSeries,
   Speakers,
+  StartupsBand,
   SuggestTrack,
   TrackTimeline,
   Updates,
@@ -32,7 +33,7 @@ export default function Home() {
 
         <div className="wrap relative pb-16 pt-36 sm:pb-24">
           <h1 className="display max-w-5xl text-[clamp(3.25rem,9.5vw,8.75rem)] leading-[0.92]">
-            Stanford&rsquo;s Premier <em>Biotech Incubator</em>
+            Where Stanford students <em>meet biotech.</em>
           </h1>
           <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <p className="max-w-xl text-lg leading-relaxed text-bone/85 sm:text-xl">{site.description}</p>
@@ -48,40 +49,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Metrics ---------- */}
-      <Metrics />
-
-      {/* ---------- Thesis ---------- */}
+      {/* ---------- Who we are ---------- */}
       <section id="thesis" className="wrap grid scroll-mt-20 gap-10 py-24 sm:py-36 lg:grid-cols-[1fr_2.2fr] lg:gap-20">
         <Reveal>
           <p className="eyebrow flex items-center gap-3">
             <span className="text-glow">01</span>
             <span className="h-px w-8 bg-line-2" />
-            Our thesis
+            Who we are
           </p>
         </Reveal>
         <Reveal delay={0.08}>
           <p className="display text-[clamp(2rem,4.4vw,4rem)] leading-[1.05]">
-            Stanford is one of the best places in the world to do biology. It is a far harder place
-            to <em>start a biotech company.</em>
+            A student-run organization for Stanford students who want to{" "}
+            <em>build and work in biotech.</em>
           </p>
           <div className="mt-10 grid gap-6 text-lg leading-relaxed text-mute md:grid-cols-2 md:gap-10">
             <p>
-              A software founder can ship from a dorm room. A bio founder needs lab access, years
-              of de-risking, and investors who understand science risk. Most student ideas die in
-              the gap between a promising result and a first conversation with someone who can
-              fund it.
+              Biotech is hard to see from a classroom. The people who start companies, lead
+              research programs, and hire new graduates are rarely in the same room as the
+              students who want to join them.
             </p>
             <p>
-              What student founders lack is structure, access to the right people, and a clear
-              sense of what to prove next.{" "}
-              <span className="text-bone">BIOME provides all three.</span>
+              BIOME brings them together. We run a student biotech incubator program, and
+              alongside it fireside chats, panels, and recruiting events where bioengineering
+              students talk directly with founders, industry leaders, and researchers.
             </p>
           </div>
           <div className="mt-10">
-            <TextLink href="/about">Why we exist</TextLink>
+            <TextLink href="/about">About BIOME</TextLink>
           </div>
         </Reveal>
+      </section>
+
+      <section className="wrap pb-24 sm:pb-36">
+        <PhotoBand wide="lab" tall={["fair", "prototype"]} />
       </section>
 
       {/* ---------- What you get ---------- */}
@@ -89,10 +90,10 @@ export default function Home() {
         <Reveal>
           <SectionHeading
             index="02"
-            label="What you get"
+            label="What we do"
             title={
               <>
-                Three things a first&#8209;time bio founder <em>cannot buy.</em>
+                Three ways <em>to take part.</em>
               </>
             }
           />
@@ -110,10 +111,10 @@ export default function Home() {
             label="Tracks"
             title={
               <>
-                Two tracks. <em>One goal.</em>
+                Two tracks <em>for student builders.</em>
               </>
             }
-            lede="Build a company in our incubator, and build the skills to carry it."
+            lede="A student incubator program and a hands-on workshop series, with a speaker series alongside."
             action={<TextLink href="/tracks">Track details</TextLink>}
           />
         </Reveal>
@@ -140,6 +141,13 @@ export default function Home() {
       <div className="pt-24 sm:pt-36">
         <Speakers />
       </div>
+
+      {/* ---------- For startups ---------- */}
+      <section className="wrap pb-24 sm:pb-36">
+        <Reveal>
+          <StartupsBand />
+        </Reveal>
+      </section>
 
       {/* ---------- Calendar ---------- */}
       <section className="wrap pb-24 sm:pb-36">

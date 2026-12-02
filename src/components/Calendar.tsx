@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { sampleEvents, type CalendarEvent } from "@/data/events";
+import { emptySchedule, events as localEvents, type CalendarEvent } from "@/data/events";
 import { isStaticPreview } from "@/lib/preview";
 import { site } from "@/data/site";
+import { TextLink } from "./ui";
 
 type Loaded = CalendarEvent & { startDate: Date; endDate?: Date };
 
@@ -58,7 +59,7 @@ function EventRow({ event }: { event: Loaded }) {
 
 export function Calendar() {
   const [events, setEvents] = useState<Loaded[] | null>(null);
-  const [source, setSource] = useState<"google" | "sample" | null>(null);
+  const [source, setSource] = useState<"google" | "local" | null>(null);
   const [failed, setFailed] = useState(false);
   const [today, setToday] = useState<Date | null>(null);
   const [cursor, setCursor] = useState<Date | null>(null);
@@ -70,11 +71,11 @@ export function Calendar() {
     setToday(now);
     setCursor(new Date(now.getFullYear(), now.getMonth(), 1));
 
-    const load: Promise<{ source: "google" | "sample"; events: CalendarEvent[] }> = isStaticPreview
-      ? Promise.resolve({ source: "sample", events: sampleEvents(now) })
+    const load: Promise<{ source: "google" | "local"; events: CalendarEvent[] }> = isStaticPreview
+      ? Promise.resolve({ source: "local", events: localEvents })
       : fetch("/api/events").then((r) => (r.ok ? r.json() : Promise.reject()));
     load
-      .then((data: { source: "google" | "sample"; events: CalendarEvent[] }) => {
+      .then((data) => {
         setSource(data.source);
         setEvents(
           data.events
@@ -230,26 +231,32 @@ export function Calendar() {
               ))}
             </div>
           )}
-          {events !== null && list.length === 0 && (
+          {events !== null && list.length === 0 && failed && (
             <p className="text-sm leading-relaxed text-mute">
-              {failed
-                ? "The calendar could not be loaded. Refresh to try again."
-                : "Nothing scheduled yet. New events are announced to the mailing list first."}
+              The calendar could not be loaded. Refresh to try again.
             </p>
+          )}
+          {events !== null && list.length === 0 && !failed && (
+            <div className="flex h-full min-h-56 flex-col justify-center">
+              <p className="display text-3xl leading-[1.08] sm:text-4xl">{emptySchedule.title}</p>
+              <p className="mt-4 text-mute">{emptySchedule.note}</p>
+              <div className="mt-8">
+                <TextLink href="/startups">Founders and teams: host an event</TextLink>
+              </div>
+            </div>
           )}
           {list.map((e) => (
             <EventRow key={e.id} event={e} />
           ))}
         </div>
 
+        {(source === "google" || site.calendarSubscribe.google || site.calendarSubscribe.ics) && (
         <div className="mt-6 flex items-center justify-between border-t border-line pt-5 text-xs text-faint">
           <span className="flex items-center gap-2 font-mono uppercase tracking-[0.16em]">
-            {source && (
+            {source === "google" && (
               <>
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${source === "google" ? "bg-glow" : "bg-mute"}`}
-                />
-                {source === "google" ? "Synced with Google Calendar" : "Sample schedule"}
+                <span className="h-1.5 w-1.5 rounded-full bg-glow" />
+                Synced with Google Calendar
               </>
             )}
           </span>
@@ -272,6 +279,7 @@ export function Calendar() {
               ))}
           </span>
         </div>
+        )}
       </div>
     </div>
   );

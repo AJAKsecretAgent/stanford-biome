@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import { Metrics } from "@/components/Metrics";
+import { PhotoBand } from "@/components/Photos";
 import { Reveal } from "@/components/Reveal";
 import { JoinCTA } from "@/components/Sections";
 import { PageHeader, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Why BIOME exists: bridging Stanford science and engineering with biotech company creation.",
+  description: "Stanford BIOME is a student-run organization at Stanford: a student biotech incubator program, plus fireside chats, panels, and recruiting events.",
 };
 
 const principles = [
   {
-    title: "Translation first",
-    body: "We care about what happens after the result. Every track is designed around moving a technology toward patients, customers, and capital.",
+    title: "Student-run",
+    body: "BIOME is organized by Stanford students for Stanford students. The executive board plans and runs every track and event.",
   },
   {
-    title: "Builders first",
-    body: "BIOME is for people who intend to build. Members work on their own ventures, against milestones, in front of investors.",
+    title: "Translation first",
+    body: "We care about what happens after the result. Our tracks and events focus on how a technology moves from the lab toward patients.",
   },
   {
     title: "Interdisciplinary by default",
-    body: "Biotech companies need engineers, scientists, clinicians, and operators at the same table. Our teams are assembled that way from day one.",
+    body: "Biotech needs engineers, scientists, clinicians, and operators at the same table. Our members come from across Stanford.",
   },
 ];
 
@@ -31,10 +31,10 @@ export default function AboutPage() {
         label="About"
         title={
           <>
-            Where Stanford science <em>becomes companies.</em>
+            Student-run biotech <em>at Stanford.</em>
           </>
         }
-        lede="BIOME is a student-led biotech incubator. We connect Stanford's engineering and life-science talent with the mentorship, structure, and capital it takes to commercialize a discovery."
+        lede="Stanford BIOME is a student-run organization at Stanford. We run a student biotech incubator program alongside fireside chats, panels, and recruiting events that connect bioengineering students with the people working in the field."
       />
 
       <section className="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
@@ -47,31 +47,34 @@ export default function AboutPage() {
         </Reveal>
         <Reveal delay={0.08} className="space-y-8">
           <p className="display text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.1]">
-            Stanford produces world-class biology and engineering. Too little of it leaves the lab.
+            Stanford students learn the science in class. The industry around it is harder to
+            reach.
           </p>
           <div className="space-y-5 text-lg leading-relaxed text-mute">
             <p>
-              The gap between a promising result and a fundable company is wide, and most students
-              cross it alone. They have the science. What is missing is a clear path: how to find
-              the right problem, de-risk the technology, and tell the story to people who write
-              checks.
+              How a biotech company gets started, what a translational career looks like, and who
+              is hiring are things you learn from people, and those conversations are hard to
+              find as a student.
             </p>
             <p>
-              BIOME closes that gap with two tracks. Shark Tank is our incubator: a cohort of
-              student teams builds toward a live pitch in front of investors. The Workshop Track
-              teaches the lab and translational skills founders need along the way. A speaker
-              series brings the people building biotech onto campus.
+              BIOME is run by students to make them easier to find. Shark Tank, our student
+              incubator program, takes a cohort of teams from an idea to a final pitch. The
+              Workshop Track teaches the lab and translational skills behind that work. Fireside
+              chats, panels, and recruiting events bring founders, industry leaders, and
+              researchers to campus to meet bioengineering students in small groups.
             </p>
             <p>
               BIOME began as the Biological Interdisciplinary Open Maker Environment, a community
-              for people who wanted to build with biology. Today, it leads bio-entrepreneurship at
-              Stanford.
+              for people who wanted to build with biology. Today it is a home for
+              bio-entrepreneurship among Stanford students.
             </p>
           </div>
         </Reveal>
       </section>
 
-      <Metrics />
+      <section className="wrap">
+        <PhotoBand wide="meeting" tall={["fair", "prototype"]} />
+      </section>
 
       <section className="wrap py-24 sm:py-32">
         <Reveal>

@@ -18,7 +18,7 @@ export default function TeamPage() {
             The people <em>behind</em> BIOME.
           </>
         }
-        lede="A student executive board, backed by faculty and industry advisors."
+        lede="A student executive board, supported by its advisors."
       />
       <section className="wrap py-20 sm:py-28">
         <Team />

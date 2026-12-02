@@ -11,37 +11,17 @@ export type CalendarEvent = {
 };
 
 /**
- * Sample schedule, shown only until Google Calendar is connected
- * (see .env.example). Dates are generated relative to today so the
- * calendar never looks empty during development.
+ * Events come from Google Calendar (see .env.example). Until a calendar is
+ * connected the list is empty and the site shows its "schedule coming soon"
+ * state. To list events by hand in the meantime, add them here:
+ *
+ *   { id: "w1", title: "Fireside chat", start: "2027-01-20T18:00:00-08:00",
+ *     end: "2027-01-20T19:00:00-08:00", location: "Shriram 104" }
  */
-export function sampleEvents(now = new Date()): CalendarEvent[] {
-  const at = (daysFromNow: number, hour: number, minutes = 0) => {
-    const d = new Date(now);
-    d.setDate(d.getDate() + daysFromNow);
-    d.setHours(hour, minutes, 0, 0);
-    return d;
-  };
-  const make = (
-    id: string,
-    title: string,
-    days: number,
-    hour: number,
-    durationHours: number,
-    location: string,
-    description: string,
-  ): CalendarEvent => {
-    const start = at(days, hour);
-    const end = new Date(start.getTime() + durationHours * 3600_000);
-    return { id, title, start: start.toISOString(), end: end.toISOString(), location, description };
-  };
+export const events: CalendarEvent[] = [];
 
-  return [
-    make("s1", "General meeting", 3, 18, 1, "Location TBA", "Open to all Stanford students."),
-    make("s2", "Member social", 9, 17, 1.5, "Location TBA", "Meet the board and other members."),
-    make("s3", "Track info session", 15, 12, 1, "Location TBA", "How Shark Tank and the Workshop Track work, and how to join."),
-    make("s4", "Workshop Track session", 22, 18, 2, "Location TBA", "Hands-on workshop, open to all levels."),
-    make("s5", "Shark Tank pitch coaching", 30, 19, 2, "Location TBA", "Working session for cohort teams."),
-    make("s6", "Shark Tank pitch night", 44, 17, 3, "Location TBA", "Cohort teams pitch a panel of investors."),
-  ];
-}
+/** Shown in the calendar while there is nothing scheduled. */
+export const emptySchedule = {
+  title: "Winter quarter fireside chats and events",
+  note: "Schedule coming soon.",
+};

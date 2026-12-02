@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { sampleEvents, type CalendarEvent } from "@/data/events";
+import { events as localEvents, type CalendarEvent } from "@/data/events";
 
 export const dynamic = "force-dynamic";
 
@@ -17,14 +17,14 @@ type GoogleEvent = {
 /**
  * Returns club events for the calendar UI.
  * With GOOGLE_CALENDAR_ID + GOOGLE_CALENDAR_API_KEY set, reads the public
- * Google Calendar (cached for 5 minutes). Otherwise serves the sample schedule.
+ * Google Calendar (cached for 5 minutes). Otherwise serves src/data/events.ts.
  */
 export async function GET() {
   const id = process.env.GOOGLE_CALENDAR_ID;
   const key = process.env.GOOGLE_CALENDAR_API_KEY;
 
   if (!id || !key) {
-    return NextResponse.json({ source: "sample", events: sampleEvents() });
+    return NextResponse.json({ source: "local", events: localEvents });
   }
 
   const now = new Date();

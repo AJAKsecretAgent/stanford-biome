@@ -1,24 +1,24 @@
 /**
  * Tracks. BIOME runs two, plus a speaker series:
- *   01  Shark Tank      (the incubator)
+ *   01  Shark Tank      (the student incubator program)
  *   02  Workshop Track  (lab and translational skills)
  *   +   Speaker Series  (starts winter quarter)
  * Copy here is a first draft: edit freely.
  */
 
 export const sharkTank = {
-  kicker: "Track 01 · Incubator",
+  kicker: "Track 01 · Student incubator",
   blurb:
-    "Shark Tank is BIOME's incubator. A cohort of student teams takes a scientific insight to an investable company, then pitches it live to a room of investors.",
+    "Shark Tank is BIOME's student incubator program. A cohort of student teams develops a biotech idea over the course of the track, then pitches it live to a guest panel.",
   /** e.g. "Spring 2027". Leave "" to show "Dates to be announced". */
   date: "",
   /** Leave "" until applications open; the button then points to the signup form. */
   applyUrl: "",
   points: [
     "A cohort of teams, working against shared milestones",
-    "Mentorship from founders, operators, and investors",
-    "Pitch coaching before you take the stage",
-    "A final pitch night in front of early-stage biotech investors",
+    "Mentorship from founders, researchers, and people working in industry",
+    "Pitch coaching before the final presentation",
+    "A final pitch night in front of a guest panel",
   ],
 };
 
@@ -27,7 +27,7 @@ export const trackPhases = [
   {
     step: "01",
     title: "Source",
-    body: "Find a problem worth a company. Clinical need, a platform insight, or research that deserves to leave the lab.",
+    body: "Find a problem worth building on. Clinical need, a platform insight, or research that deserves to leave the lab.",
   },
   {
     step: "02",
@@ -42,14 +42,14 @@ export const trackPhases = [
   {
     step: "04",
     title: "Pitch",
-    body: "Stand in front of the sharks with a thesis that holds up to diligence.",
+    body: "Present the problem, the evidence, and the plan to the panel.",
   },
 ];
 
 export const workshopTrack = {
   kicker: "Track 02",
   blurb:
-    "Hands-on workshops in the lab and translational skills a founder needs alongside the build: how to generate convincing data at the bench, and how to carry it toward patients and a company.",
+    "Hands-on workshops in the lab and translational skills behind a biotech project: how to generate convincing data at the bench, and how to carry a result toward patients and a product.",
   /** e.g. "Winter 2027". Leave "" to show "Dates to be announced". */
   date: "",
   /** Sign-up link. Leave "" to point the button at the mailing list. */
@@ -75,28 +75,28 @@ export const speakerSeries = {
   kicker: "Speaker Series",
   starts: "Starts winter quarter",
   blurb:
-    "Candid conversations with the founders, scientists, and investors building biotech today. Open to the whole Stanford community.",
+    "Fireside chats and panels with founders, industry leaders, and researchers, in rooms small enough for students to ask their own questions.",
 };
 
-/** "What you get": the three things BIOME gives a founder. Draft copy. */
+/** The three ways students take part in BIOME. */
 export const pillars = [
   {
-    title: "Structure",
-    body: "Shark Tank tells you what to prove next: the unmet need, the technical risk, the business.",
+    title: "Build",
+    body: "Shark Tank is our student incubator program. Teams take an idea from a problem worth solving to a first proof, then pitch it at the end of the cohort.",
     href: "/tracks#shark-tank",
     cta: "Shark Tank",
   },
   {
-    title: "Skills",
-    body: "The Workshop Track teaches the essentials a founder leans on: hands-on lab technique, and how to move a result toward a product.",
+    title: "Learn",
+    body: "The Workshop Track teaches hands-on lab technique and the translational skills that move a result toward a product.",
     href: "/tracks#workshop",
     cta: "Workshop Track",
   },
   {
-    title: "A stage",
-    body: "Shark Tank ends with your team pitching the people who fund biotech at the earliest stage, with the coaching to be ready for it.",
-    href: "/tracks#shark-tank",
-    cta: "How it works",
+    title: "Meet",
+    body: "Fireside chats, panels, and recruiting events give students direct time with the founders, industry leaders, and researchers working in biotech.",
+    href: "/events",
+    cta: "Events",
   },
 ];
 
@@ -111,7 +111,7 @@ export const faq = [
   },
   {
     q: "Which track is right for me?",
-    a: "If you have a team or an idea you want to turn into a company, Shark Tank. If you want to build lab and translational skills, the Workshop Track. The two are designed to work together.",
+    a: "If you have a team or an idea you want to develop, Shark Tank. If you want to build lab and translational skills, the Workshop Track. The two are designed to work together.",
   },
   {
     q: "Do I need a startup idea?",
@@ -119,7 +119,7 @@ export const faq = [
   },
   {
     q: "Do I need a biology background?",
-    a: "No. Biotech companies need engineers, computer scientists, clinicians, and operators as much as bench scientists. Our teams are deliberately mixed.",
+    a: "No. Biotech needs engineers, computer scientists, clinicians, and operators as much as bench scientists, and our members come from across Stanford.",
   },
   {
     q: "What is the time commitment?",
@@ -127,11 +127,11 @@ export const faq = [
   },
   {
     q: "When does the next track start?",
-    a: "Dates are announced to the mailing list first. Add your email at the bottom of this page.",
+    a: "Dates are announced to the mailing list first. Add your email at the bottom of any page.",
   },
   {
-    q: "I am an investor or a company. How do I get involved?",
-    a: "We work with funds, biotech companies, and Stanford programs as mentors, sharks, and sponsors. See the Partners page.",
+    q: "I am a founder or work at a biotech company. How can we get involved?",
+    a: "We host fireside chats, recruiting sessions, and small-group discussions with Stanford bioengineering students. The For Startups page has the details and how to reach us.",
   },
 ];
 

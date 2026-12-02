@@ -17,6 +17,9 @@ rm -rf .next out
 STATIC_EXPORT=1 BASE_PATH="/$repo" npx next build
 touch out/.nojekyll
 
+# SKIP_PUSH=1 builds into out/ without publishing (to preview locally).
+if [ "${SKIP_PUSH:-}" = "1" ]; then echo "Built out/ (not published)."; exit 0; fi
+
 cd out
 git init -q -b gh-pages
 git add -A

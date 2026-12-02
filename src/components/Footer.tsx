@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 import { SignupForm } from "./SignupForm";
-import { Glyph } from "./ui";
+import { Logo } from "./ui";
 
 export function Footer() {
   const socials = Object.entries(site.socials).filter(([, url]) => url);
@@ -17,12 +17,11 @@ export function Footer() {
         </div>
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <Link href="/" className="flex items-center gap-2.5">
-              <Glyph className="h-6 w-6" />
-              <span className="text-[15px] font-semibold tracking-[0.22em]">{site.shortName}</span>
+            <Link href="/" className="inline-block" aria-label={`${site.name} home`}>
+              <Logo className="h-20" />
             </Link>
             <p className="display mt-6 max-w-sm text-3xl text-bone/90">
-              Science, <em>built into companies.</em>
+              Student-run biotech <em>at Stanford.</em>
             </p>
           </div>
 
@@ -46,6 +45,11 @@ export function Footer() {
                 <a href={site.joinUrl} className="text-bone/75 transition-colors hover:text-glow">
                   Join BIOME
                 </a>
+              </li>
+              <li>
+                <Link href="/startups" className="text-bone/75 transition-colors hover:text-glow">
+                  Host an event
+                </Link>
               </li>
               {site.contactEmail && (
                 <li>

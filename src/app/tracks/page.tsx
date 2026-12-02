@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Photo } from "@/components/Photos";
 import { Reveal } from "@/components/Reveal";
 import {
   Faq,
@@ -14,7 +15,7 @@ import { PageHeader, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Tracks",
-  description: "BIOME's two tracks: Shark Tank, our biotech incubator, and the Workshop Track, plus the Speaker Series.",
+  description: "BIOME's two tracks: Shark Tank, our student incubator program, and the Workshop Track, plus the Speaker Series.",
 };
 
 export default function TracksPage() {
@@ -24,10 +25,10 @@ export default function TracksPage() {
         label="Tracks"
         title={
           <>
-            Two tracks. <em>One goal.</em>
+            Two tracks <em>for student builders.</em>
           </>
         }
-        lede="Shark Tank is our incubator. The Workshop Track teaches the lab and translational skills behind it. Both exist to get Stanford science out of the lab and into companies."
+        lede="Shark Tank is our student incubator program. The Workshop Track teaches the lab and translational skills behind it. Both are run by students, for students."
       />
 
       <section className="wrap py-24 sm:py-32">
@@ -50,10 +51,18 @@ export default function TracksPage() {
         </div>
       </section>
 
-      <section className="wrap pb-24 sm:pb-32">
+      <section className="wrap space-y-6 pb-24 sm:pb-32">
         <Reveal>
           <WorkshopTrack />
         </Reveal>
+        <div className="grid gap-6 sm:grid-cols-2">
+          <Reveal>
+            <Photo name="lab" sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[4/3]" />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Photo name="prototype" sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[4/3]" position="object-[50%_35%]" />
+          </Reveal>
+        </div>
       </section>
 
       <section className="wrap space-y-6 pb-24 sm:pb-32">
