@@ -59,7 +59,7 @@ export default function AboutPage() {
             <p>
               BIOME is run by students to make them easier to find. Shark Tank, our student
               incubator program, gives a cohort of biotech and healthtech teams a lab to build
-              their product beyond a pitch deck. The Workshop Track teaches the hands-on lab
+              a working product. The Workshop Track teaches the hands-on lab
               skills behind that work. Fireside
               chats, panels, and recruiting events bring founders, industry leaders, and
               researchers to campus to meet bioengineering students in small groups.

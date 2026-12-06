@@ -82,7 +82,7 @@ export const speakerSeries = {
 export const pillars = [
   {
     title: "Build",
-    body: "Shark Tank is our student incubator program. It gives biotech and healthtech teams a lab to build their product beyond a pitch deck.",
+    body: "Shark Tank is our student incubator program. It gives biotech and healthtech teams a lab to build a working product.",
     href: "/tracks#shark-tank",
     cta: "Shark Tank",
   },
