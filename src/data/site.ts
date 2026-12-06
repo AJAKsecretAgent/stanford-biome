@@ -7,7 +7,7 @@ export const site = {
   shortName: "BIOME",
   headline: "Student-run biotech at Stanford",
   description:
-    "Stanford BIOME is a student-run organization at Stanford. We run a student biotech incubator program alongside fireside chats, panels, and recruiting events that put bioengineering students in the room with industry leaders, founders, and researchers.",
+    "Stanford BIOME is a student-run organization at Stanford. We run a student incubator program that gives biotech and healthtech teams a lab to build beyond a pitch deck, alongside fireside chats, panels, and recruiting events that put bioengineering students in the room with industry leaders, founders, and researchers.",
 
   /** "Join Us Today" button. Drop the application link in here. */
   joinUrl: "#",

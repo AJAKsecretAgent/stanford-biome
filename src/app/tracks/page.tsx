@@ -28,7 +28,7 @@ export default function TracksPage() {
             Two tracks <em>for student builders.</em>
           </>
         }
-        lede="Shark Tank is our student incubator program. The Workshop Track teaches the lab and translational skills behind it. Both are run by students, for students."
+        lede="Shark Tank is our student incubator program, where teams get a lab to build beyond a pitch deck. The Workshop Track teaches the hands-on lab skills behind it. Both are run by students, for students."
       />
 
       <section className="wrap py-24 sm:py-32">

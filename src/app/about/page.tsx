@@ -6,7 +6,7 @@ import { PageHeader, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Stanford BIOME is a student-run organization at Stanford: a student biotech incubator program, plus fireside chats, panels, and recruiting events.",
+  description: "Stanford BIOME is a student-run organization at Stanford: a student incubator program with a lab to build in, plus fireside chats, panels, and recruiting events.",
 };
 
 const principles = [
@@ -15,8 +15,8 @@ const principles = [
     body: "BIOME is organized by Stanford students for Stanford students. The executive board plans and runs every track and event.",
   },
   {
-    title: "Translation first",
-    body: "We care about what happens after the result. Our tracks and events focus on how a technology moves from the lab toward patients.",
+    title: "Build first",
+    body: "A pitch deck is where an idea starts. BIOME gives biotech and healthtech teams a lab to build the product itself.",
   },
   {
     title: "Interdisciplinary by default",
@@ -34,7 +34,7 @@ export default function AboutPage() {
             Student-run biotech <em>at Stanford.</em>
           </>
         }
-        lede="Stanford BIOME is a student-run organization at Stanford. We run a student biotech incubator program alongside fireside chats, panels, and recruiting events that connect bioengineering students with the people working in the field."
+        lede="Stanford BIOME is a student-run organization at Stanford. We run a student incubator program that gives biotech and healthtech teams a lab to build beyond a pitch deck, alongside fireside chats, panels, and recruiting events that connect bioengineering students with the people working in the field."
       />
 
       <section className="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
@@ -52,14 +52,15 @@ export default function AboutPage() {
           </p>
           <div className="space-y-5 text-lg leading-relaxed text-mute">
             <p>
-              How a biotech company gets started, what a translational career looks like, and who
+              How a biotech company gets started, what working in the industry looks like, and who
               is hiring are things you learn from people, and those conversations are hard to
               find as a student.
             </p>
             <p>
               BIOME is run by students to make them easier to find. Shark Tank, our student
-              incubator program, takes a cohort of teams from an idea to a final pitch. The
-              Workshop Track teaches the lab and translational skills behind that work. Fireside
+              incubator program, gives a cohort of biotech and healthtech teams a lab to build
+              their product beyond a pitch deck. The Workshop Track teaches the hands-on lab
+              skills behind that work. Fireside
               chats, panels, and recruiting events bring founders, industry leaders, and
               researchers to campus to meet bioengineering students in small groups.
             </p>

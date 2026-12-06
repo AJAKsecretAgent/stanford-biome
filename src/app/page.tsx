@@ -70,9 +70,10 @@ export default function Home() {
               students who want to join them.
             </p>
             <p>
-              BIOME brings them together. We run a student biotech incubator program, and
-              alongside it fireside chats, panels, and recruiting events where bioengineering
-              students talk directly with founders, industry leaders, and researchers.
+              BIOME brings them together. Our student incubator program gives biotech and
+              healthtech teams a lab to build their product beyond a pitch deck. Alongside it,
+              fireside chats, panels, and recruiting events let bioengineering students talk
+              directly with founders, industry leaders, and researchers.
             </p>
           </div>
           <div className="mt-10">
@@ -114,7 +115,7 @@ export default function Home() {
                 Two tracks <em>for student builders.</em>
               </>
             }
-            lede="A student incubator program and a hands-on workshop series, with a speaker series alongside."
+            lede="A student incubator program with a lab to build in, and a hands-on workshop series, with a speaker series alongside."
             action={<TextLink href="/tracks">Track details</TextLink>}
           />
         </Reveal>

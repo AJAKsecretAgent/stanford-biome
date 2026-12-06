@@ -1,7 +1,7 @@
 /**
  * Tracks. BIOME runs two, plus a speaker series:
  *   01  Shark Tank      (the student incubator program)
- *   02  Workshop Track  (lab and translational skills)
+ *   02  Workshop Track  (hands-on lab skills)
  *   +   Speaker Series  (starts winter quarter)
  * Copy here is a first draft: edit freely.
  */
@@ -9,15 +9,15 @@
 export const sharkTank = {
   kicker: "Track 01 · Student incubator",
   blurb:
-    "Shark Tank is BIOME's student incubator program. A cohort of student teams develops a biotech idea over the course of the track, then pitches it live to a guest panel.",
+    "Shark Tank is BIOME's student incubator program. It gives student teams building biotech and healthtech products a lab to work in, so an idea goes beyond a pitch deck. The track ends with a live pitch to a guest panel.",
   /** e.g. "Spring 2027". Leave "" to show "Dates to be announced". */
   date: "",
   /** Leave "" until applications open; the button then points to the signup form. */
   applyUrl: "",
   points: [
+    "A lab to build and test your product in",
     "A cohort of teams, working against shared milestones",
     "Mentorship from founders, researchers, and people working in industry",
-    "Pitch coaching before the final presentation",
     "A final pitch night in front of a guest panel",
   ],
 };
@@ -27,17 +27,17 @@ export const trackPhases = [
   {
     step: "01",
     title: "Source",
-    body: "Find a problem worth building on. Clinical need, a platform insight, or research that deserves to leave the lab.",
+    body: "Find a problem worth building on: an unmet need, a platform insight, or a product idea that deserves a prototype.",
   },
   {
     step: "02",
     title: "Validate",
-    body: "Pressure-test it. Talk to clinicians, patients, and buyers. Map the science risk and the path to de-risk it.",
+    body: "Pressure-test it. Talk to the people who would use it and buy it, and map the technical risk.",
   },
   {
     step: "03",
     title: "Build",
-    body: "Generate the first proof. Prototype, run the key experiment, and shape the story around real data.",
+    body: "Take it into the lab. Build the prototype, run the key experiment, and let real data shape the story.",
   },
   {
     step: "04",
@@ -49,14 +49,14 @@ export const trackPhases = [
 export const workshopTrack = {
   kicker: "Track 02",
   blurb:
-    "Hands-on workshops in the lab and translational skills behind a biotech project: how to generate convincing data at the bench, and how to carry a result toward patients and a product.",
+    "Hands-on workshops in the lab skills behind a biotech or healthtech product: core techniques, experiment design, and prototyping, taught at the bench.",
   /** e.g. "Winter 2027". Leave "" to show "Dates to be announced". */
   date: "",
   /** Sign-up link. Leave "" to point the button at the mailing list. */
   signupUrl: "",
   points: [
     "Essential lab skills, taught hands-on",
-    "Translational know-how: from a result to a product path",
+    "Prototyping and experiment design for a real product",
     "Built to complement Shark Tank, and open to anyone who wants the skills",
   ],
   /** Example topics (draft). Empty the list to hide the chips. */
@@ -64,9 +64,9 @@ export const workshopTrack = {
     "Core bench techniques",
     "Experiment design",
     "Prototyping",
-    "IP and tech transfer",
-    "Regulatory pathways",
-    "Clinical translation",
+    "Medical devices",
+    "Bioelectronics",
+    "Synthetic biology",
   ],
 };
 
@@ -82,13 +82,13 @@ export const speakerSeries = {
 export const pillars = [
   {
     title: "Build",
-    body: "Shark Tank is our student incubator program. Teams take an idea from a problem worth solving to a first proof, then pitch it at the end of the cohort.",
+    body: "Shark Tank is our student incubator program. It gives biotech and healthtech teams a lab to build their product beyond a pitch deck.",
     href: "/tracks#shark-tank",
     cta: "Shark Tank",
   },
   {
     title: "Learn",
-    body: "The Workshop Track teaches hands-on lab technique and the translational skills that move a result toward a product.",
+    body: "The Workshop Track teaches the hands-on lab skills it takes to build a biotech or healthtech product.",
     href: "/tracks#workshop",
     cta: "Workshop Track",
   },
@@ -111,7 +111,7 @@ export const faq = [
   },
   {
     q: "Which track is right for me?",
-    a: "If you have a team or an idea you want to develop, Shark Tank. If you want to build lab and translational skills, the Workshop Track. The two are designed to work together.",
+    a: "If you have a team or an idea you want to develop, Shark Tank. If you want to build hands-on lab skills, the Workshop Track. The two are designed to work together.",
   },
   {
     q: "Do I need a startup idea?",
